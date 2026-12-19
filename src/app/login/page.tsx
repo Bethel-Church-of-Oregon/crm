@@ -14,11 +14,6 @@ export default function LoginPage() {
           <Suspense>
             <LoginForm />
           </Suspense>
-          {process.env.NODE_ENV !== "production" ? (
-            <p className="mt-4 text-xs text-muted-foreground">
-              Development login: admin / password
-            </p>
-          ) : null}
         </CardContent>
       </Card>
     </div>
