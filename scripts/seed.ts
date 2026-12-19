@@ -3,8 +3,51 @@ import { config } from "dotenv";
 config({ path: ".env.local" });
 
 async function main() {
+  const { betterAuth } = await import("better-auth");
+  const { drizzleAdapter } = await import("@better-auth/drizzle-adapter");
+  const { username } = await import("better-auth/plugins");
+  const { eq } = await import("drizzle-orm");
   const { db } = await import("../src/db");
-  const { households, people } = await import("../src/db/schema");
+  const schema = await import("../src/db/schema");
+  const { households, people, user } = schema;
+
+  const seedAuth = betterAuth({
+    database: drizzleAdapter(db, {
+      provider: "pg",
+      schema,
+    }),
+    emailAndPassword: {
+      enabled: true,
+    },
+    plugins: [
+      username({
+        displayUsername: false,
+      }),
+    ],
+  });
+
+  const usernameValue = process.env.DEV_ADMIN_USERNAME ?? "admin";
+  const password = process.env.DEV_ADMIN_PASSWORD ?? "password";
+
+  const [existing] = await db
+    .select({ id: user.id })
+    .from(user)
+    .where(eq(user.username, usernameValue))
+    .limit(1);
+
+  if (existing) {
+    console.log(`Staff login "${usernameValue}" already exists.`);
+  } else {
+    await seedAuth.api.signUpEmail({
+      body: {
+        name: "Admin",
+        email: "admin@church.local",
+        password,
+        username: usernameValue,
+      },
+    });
+    console.log(`Created development staff login "${usernameValue}".`);
+  }
 
   const existingHouseholds = await db.select({ id: households.id }).from(households).limit(1);
   if (existingHouseholds.length) {

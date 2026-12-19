@@ -16,7 +16,7 @@ docker compose up -d
 copy .env.example .env.local
 ```
 
-On macOS or Linux, use `cp .env.example .env.local`.
+On macOS or Linux, use `cp .env.example .env.local`. Then set `BETTER_AUTH_SECRET` to a long random string.
 
 3. Install, migrate, and seed:
 
@@ -28,3 +28,10 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
+
+Development login:
+
+- Username: `admin`
+- Password: `password`
+
+Change this before real church data is stored.
