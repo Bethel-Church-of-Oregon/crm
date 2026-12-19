@@ -16,7 +16,7 @@ docker compose up -d
 copy .env.example .env.local
 ```
 
-On macOS or Linux, use `cp .env.example .env.local`.
+On macOS or Linux, use `cp .env.example .env.local`. Then set `BETTER_AUTH_SECRET` to a long random string.
 
 3. Install, migrate, and seed:
 
