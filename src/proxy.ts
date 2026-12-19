@@ -17,7 +17,7 @@ export function proxy(request: NextRequest) {
   }
 
   if (sessionCookie && pathname === "/login") {
-    return NextResponse.redirect(new URL("/", request.url));
+    return NextResponse.redirect(new URL("/people", request.url));
   }
 
   return NextResponse.next();
