@@ -42,4 +42,3 @@ Open [http://localhost:3000](http://localhost:3000).
 - Host the app on a church-owned Vercel project.
 - Provision Neon Postgres from the Vercel Marketplace and set `DATABASE_URL`.
 - Set `BETTER_AUTH_SECRET` and `BETTER_AUTH_URL` to the production domain.
-- Do not use the development `admin` / `password` login in production.
