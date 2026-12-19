@@ -40,14 +40,6 @@ export function formatAddress(household: {
   return [line1, line2, locality].filter(Boolean).join(", ");
 }
 
-export function mapsUrl(address: string) {
-  return `https://maps.google.com/?q=${encodeURIComponent(address)}`;
-}
-
-export function telUrl(phone: string) {
-  return `tel:${phone.replace(/[^\d+]/g, "")}`;
-}
-
 export function formatBirthday(value: string | null) {
   if (!value) return null;
   const date = new Date(`${value}T00:00:00`);

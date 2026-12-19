@@ -10,8 +10,6 @@ import {
   formatBirthday,
   formatPersonName,
   householdRoleLabel,
-  mapsUrl,
-  telUrl,
 } from "@/lib/constants";
 import { getPerson } from "@/lib/queries";
 
@@ -26,7 +24,6 @@ export default async function PersonDetailPage({
 
   const { person, household } = row;
   const address = household ? formatAddress(household) : "";
-  const phone = person.mobilePhone || household?.homePhone;
 
   return (
     <div className="mx-auto grid max-w-2xl gap-4">
@@ -60,7 +57,7 @@ export default async function PersonDetailPage({
           <CardTitle>Contact</CardTitle>
         </CardHeader>
         <CardContent className="grid gap-3">
-          <Detail label="Mobile" value={person.mobilePhone} href={person.mobilePhone ? telUrl(person.mobilePhone) : undefined} />
+          <Detail label="Mobile" value={person.mobilePhone} />
           <Detail label="Email" value={person.email} href={person.email ? `mailto:${person.email}` : undefined} />
           <Detail label="Birthday" value={formatBirthday(person.birthday)} />
           {household ? (
@@ -70,29 +67,12 @@ export default async function PersonDetailPage({
                 value={household.name}
                 href={`/households/${household.id}`}
               />
-              <Detail label="Home phone" value={household.homePhone} href={household.homePhone ? telUrl(household.homePhone) : undefined} />
-              <Detail label="Address" value={address || null} href={address ? mapsUrl(address) : undefined} />
+              <Detail label="Home phone" value={household.homePhone} />
+              <Detail label="Address" value={address || null} />
             </>
           ) : null}
         </CardContent>
       </Card>
-
-      {phone || address ? (
-        <div className="grid grid-cols-2 gap-2 md:hidden">
-          {phone ? (
-            <Button asChild className="h-10">
-              <a href={telUrl(phone)}>Call</a>
-            </Button>
-          ) : null}
-          {address ? (
-            <Button asChild variant="outline" className="h-10">
-              <a href={mapsUrl(address)} target="_blank" rel="noreferrer">
-                Map
-              </a>
-            </Button>
-          ) : null}
-        </div>
-      ) : null}
     </div>
   );
 }
