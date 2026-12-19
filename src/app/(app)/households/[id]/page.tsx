@@ -9,8 +9,6 @@ import {
   formatAddress,
   formatPersonName,
   householdRoleLabel,
-  mapsUrl,
-  telUrl,
 } from "@/lib/constants";
 import { getHousehold } from "@/lib/queries";
 
@@ -61,9 +59,7 @@ export default async function HouseholdDetailPage({
           <div>
             <p className="text-xs text-muted-foreground">Home phone</p>
             {household.homePhone ? (
-              <a href={telUrl(household.homePhone)} className="font-medium hover:underline">
-                {household.homePhone}
-              </a>
+              <p className="font-medium">{household.homePhone}</p>
             ) : (
               <p className="text-muted-foreground">—</p>
             )}
@@ -71,14 +67,7 @@ export default async function HouseholdDetailPage({
           <div>
             <p className="text-xs text-muted-foreground">Address</p>
             {address ? (
-              <a
-                href={mapsUrl(address)}
-                target="_blank"
-                rel="noreferrer"
-                className="font-medium hover:underline"
-              >
-                {address}
-              </a>
+              <p className="font-medium">{address}</p>
             ) : (
               <p className="text-muted-foreground">—</p>
             )}
